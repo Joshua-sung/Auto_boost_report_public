@@ -1,0 +1,5 @@
+EDBoost_ID,Store,ProductName,Keyword,Current_MID,Past_MIDs,Status
+EDBoost_00001,Sample Travel A,Tokyo Private Tour Sample,tokyo tour,90000000001,,Active
+EDBoost_00002,Sample Golf B,Japan Golf Package Sample,golf trip,90000000002,89999999998;89999999999,Active
+EDBoost_00003,Sample Tour C,City Bus Tour Sample,bus tour,90000000003,,Inactive
+

@@ -1,0 +1,4 @@
+# The public demo runs with the Python standard library only.
+# Production dependencies such as pandas, Google API clients, and AI SDKs are
+# intentionally omitted from this sanitized portfolio version.
+

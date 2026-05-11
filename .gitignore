@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Build artifacts
+build/
+dist/
+*.spec
+*.exe
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+credentials.json
+gmail_credentials.json
+gmail_token.json
+token.json
+client_secret*.json
+*.pem
+*.key
+
+# Real business data
+data/
+downloads/
+*.xlsx
+*.xls
+*.pdf
+*.html
+*.log
+
+# Allow anonymized samples
+!sample_data/**/*.csv
+!sample_data/**/*.md
+!sample_data/**/.gitkeep
+sample_data/generated/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
