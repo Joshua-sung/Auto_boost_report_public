@@ -2,13 +2,13 @@
 
 ## 목적
 
-운영자가 StoreArt 원본 데이터를 받은 뒤 GUI에서 버튼 순서대로 실행하면, 정제된 리포트 데이터, 업체별 PDF, AI 인사이트, Gmail Draft가 생성되도록 구성합니다.
+운영자가 외주업체 원본 데이터를 받은 뒤 GUI에서 버튼 순서대로 실행하면, 정제된 리포트 데이터, 업체별 PDF, AI 인사이트, Gmail Draft가 생성되도록 구성합니다.
 
 ## 주요 모듈
 
 | 모듈 | 역할 |
 | --- | --- |
-| `storeart_importer.py` | 원본 엑셀 정제, MID/EDBoost_ID 매칭, `processed`와 `report_ready` 생성 |
+| `pipeline.py` | 원본 데이터 정제, MID/EDBoost_ID 매칭, `processed`와 `report_ready` 생성 |
 | `report_html_generator.py` | 업체별 HTML/PDF 리포트 생성 |
 | `phase4_insight_generator.py` | AI 인사이트 초안 생성 |
 | `phase5_email_drafter.py` | Gmail Draft 생성 |
@@ -36,4 +36,3 @@
 - Gmail은 자동 발송하지 않고 Draft까지만 생성합니다.
 - API 키와 OAuth 토큰은 `.env` 및 로컬 credential 파일로 분리합니다.
 - 고객/상품 데이터는 공개 저장소에 포함하지 않습니다.
-

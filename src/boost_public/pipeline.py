@@ -3,7 +3,7 @@
 This module intentionally uses only anonymized sample data and the Python
 standard library. It keeps the core ideas from the production workflow:
 
-- match StoreArt rows to an internal stable product id
+- match external vendor rows to an internal stable product id
 - preserve duplicate keyword rows in the review file
 - choose the master keyword for the final report-ready file
 - compute ranking summary metrics
@@ -341,4 +341,3 @@ def run_demo(paths: DemoPaths) -> dict[str, list[Path] | Path]:
         "reports": html_paths,
         "insights": insight_paths,
     }
-

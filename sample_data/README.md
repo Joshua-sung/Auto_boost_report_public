@@ -6,7 +6,7 @@
 
 ## 폴더 구성
 
-- `raw/storeart_rank_sample.csv`: StoreArt 원본 다운로드 형태를 단순화한 예시
+- `raw/vendor_rank_sample.csv`: 외주업체 원본 다운로드 형태를 단순화한 예시
 - `master/master_table_sample.csv`: 상품 기준표 예시
 - `config/client_contacts_sample.csv`: 고객 연락처 및 회차 관리 예시
 - `processed/report_ready_sample.csv`: 리포트 생성 직전 데이터 예시
@@ -19,4 +19,3 @@
 - 모든 이메일은 `example.com` 도메인을 사용합니다.
 - 모든 MID는 허구 숫자입니다.
 - 모든 키워드는 일반 예시 키워드입니다.
-

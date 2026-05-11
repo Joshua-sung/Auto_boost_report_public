@@ -23,8 +23,8 @@
 
 ```mermaid
 flowchart LR
-    A["StoreArt 원본 데이터"] --> B["Master / Client Contacts"]
-    B --> C["엑셀 정제\nprocessed / report_ready"]
+    A["외주업체 원본 데이터"] --> B["Master / Client Contacts"]
+    B --> C["데이터 정제\nprocessed / report_ready"]
     C --> D["HTML/PDF 리포트 생성"]
     C --> E["AI 인사이트 생성"]
     D --> F["Gmail Draft 생성"]
@@ -40,7 +40,7 @@ flowchart LR
 | --- | --- |
 | `src/boost_public/pipeline.py` | 샘플 원본 CSV 정제, MID/EDBoost_ID 매칭, 메인 키워드 선택, 순위 요약, HTML/인사이트 생성 |
 | `src/boost_public/run_demo.py` | 익명 샘플 데이터로 전체 데모 파이프라인 실행 |
-| `sample_data/raw/storeart_rank_sample.csv` | 익명 StoreArt 원본 형태 샘플 |
+| `sample_data/raw/vendor_rank_sample.csv` | 익명 외주업체 원본 형태 샘플 |
 | `sample_data/master/master_table_sample.csv` | 익명 마스터테이블 샘플 |
 | `sample_data/config/client_contacts_sample.csv` | 익명 고객 연락처/회차 관리 샘플 |
 
@@ -68,7 +68,7 @@ sample_data/generated/
 
 ## 6. 주요 기능
 
-- 원본 데이터 정제
+- 외주업체 원본 데이터 정제
 - 같은 MID 중복 데이터 처리 및 메인 키워드 기준 선택
 - 재등록 상품의 구 MID/신 MID 데이터 연결
 - Active 상품만 리포트/인사이트 대상으로 필터링
@@ -107,7 +107,7 @@ boost_auto_public/
 └─ sample_data/
    ├─ README.md
    ├─ raw/
-   │  └─ storeart_rank_sample.csv
+   │  └─ vendor_rank_sample.csv
    ├─ master/
    │  └─ master_table_sample.csv
    ├─ config/
@@ -119,4 +119,10 @@ boost_auto_public/
    └─ reports/
       └─ .gitkeep
 ```
+
+## 9. 공개 전 주의사항
+
+운영 저장소를 그대로 public 전환하지 않습니다. 공개용 저장소에는 샘플 데이터와 익명화된 실행 코드만 포함해야 합니다.
+
+실제 코드를 추가로 공개하기 전에는 `SECURITY_CHECKLIST.md`를 기준으로 민감정보 제거 여부를 반드시 확인해야 합니다.
 

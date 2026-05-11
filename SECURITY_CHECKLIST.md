@@ -15,7 +15,7 @@
 - 실제 API 키가 들어간 설정 파일
 - 실제 고객 연락처 CSV
 - 실제 `master_table.xlsx`
-- 실제 StoreArt 원본 엑셀
+- 실제 외주업체 원본 엑셀
 - 실제 `report_ready.xlsx`
 - 실제 PDF/HTML 리포트
 - 실제 AI 인사이트 txt
@@ -63,4 +63,3 @@ git status --short
 4. 코드에서 민감정보를 환경변수와 샘플 설정으로 분리합니다.
 5. 샘플 데이터는 모두 가명/허구값으로 작성합니다.
 6. 최종 점검 후 새 GitHub public repository에 push합니다.
-

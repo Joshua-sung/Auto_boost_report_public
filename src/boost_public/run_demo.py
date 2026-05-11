@@ -17,7 +17,7 @@ def repo_root() -> Path:
 def main() -> None:
     root = repo_root()
     parser = argparse.ArgumentParser(description="Run the anonymized public report automation demo.")
-    parser.add_argument("--raw", type=Path, default=root / "sample_data" / "raw" / "storeart_rank_sample.csv")
+    parser.add_argument("--raw", type=Path, default=root / "sample_data" / "raw" / "vendor_rank_sample.csv")
     parser.add_argument("--master", type=Path, default=root / "sample_data" / "master" / "master_table_sample.csv")
     parser.add_argument("--contacts", type=Path, default=root / "sample_data" / "config" / "client_contacts_sample.csv")
     parser.add_argument("--out-dir", type=Path, default=root / "sample_data" / "generated")
@@ -35,4 +35,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
