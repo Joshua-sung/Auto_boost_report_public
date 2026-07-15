@@ -36,6 +36,12 @@ flowchart LR
 
 공개 데모는 `A~G`의 핵심 판단 로직을 익명 데이터와 mock 인사이트로 재현합니다. 실제 PDF 브라우저 자동화, Google Sheet 동기화, Claude API, Gmail OAuth 코드는 보안상 공개 범위에서 제외했습니다.
 
+## Demo Output
+
+아래 화면은 저장소의 익명 CSV 샘플을 로컬 파이프라인으로 처리해 생성한 HTML 리포트입니다.
+
+![Anonymized report demo](docs/images/report-demo.png)
+
 ## Implemented Rules
 
 - 변동 가능한 MID를 내부 고유 ID인 `EDBoost_ID`에 연결합니다.
@@ -63,7 +69,9 @@ boost_auto_public/
 │  └─ processed/        # 기대 report_ready 샘플
 ├─ tests/
 │  └─ test_pipeline.py
-├─ docs/architecture.md
+├─ docs/
+│  ├─ architecture.md
+│  └─ images/report-demo.png
 └─ SECURITY_CHECKLIST.md
 ```
 
