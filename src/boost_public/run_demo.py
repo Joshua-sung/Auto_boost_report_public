@@ -21,9 +21,20 @@ def main() -> None:
     parser.add_argument("--master", type=Path, default=root / "sample_data" / "master" / "master_table_sample.csv")
     parser.add_argument("--contacts", type=Path, default=root / "sample_data" / "config" / "client_contacts_sample.csv")
     parser.add_argument("--out-dir", type=Path, default=root / "sample_data" / "generated")
+    parser.add_argument(
+        "--select-product",
+        action="append",
+        default=[],
+        metavar="EDBOOST_ID",
+        help="Generate reports only for the selected product. Repeat for multiple products.",
+    )
     args = parser.parse_args()
 
-    outputs = run_demo(DemoPaths(raw=args.raw, master=args.master, contacts=args.contacts, out_dir=args.out_dir))
+    selected_ids = set(args.select_product) if args.select_product else None
+    outputs = run_demo(
+        DemoPaths(raw=args.raw, master=args.master, contacts=args.contacts, out_dir=args.out_dir),
+        selected_product_ids=selected_ids,
+    )
     print("Demo pipeline completed.")
     print(f"- processed: {outputs['processed']}")
     print(f"- report_ready: {outputs['report_ready']}")
@@ -31,6 +42,10 @@ def main() -> None:
         print(f"- report: {path}")
     for path in outputs["insights"]:
         print(f"- insight: {path}")
+    print("- available products:")
+    for product_id, product_name in outputs["available_products"]:
+        marker = "selected" if selected_ids is None or product_id in selected_ids else "skipped"
+        print(f"  - {product_id}: {product_name} ({marker})")
 
 
 if __name__ == "__main__":

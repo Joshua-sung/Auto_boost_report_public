@@ -1,6 +1,8 @@
 Store,Keyword,MID,ProductName,2026-04-01,2026-04-02,2026-04-03,2026-04-04,2026-04-05
-Sample Travel A,tokyo tour,90000000001,Tokyo Private Tour Sample,12,8,5,4,3
-Sample Travel A,tokyo package,90000000001,Tokyo Private Tour Sample,40,38,35,30,28
-Sample Golf B,golf trip,90000000002,Japan Golf Package Sample,1001,42,9,7,5
+Sample Travel A,tokyo tour,90000000001,Tokyo Private Tour Sample,30,12,5,4,3
+Sample Travel A,tokyo package,90000000001,Tokyo Private Tour Sample,50,45,40,35,30
+Sample Golf B,golf trip,89999999998,Legacy Japan Golf Package Sample,1001,42,9,,
+Sample Golf B,golf trip,90000000002,Japan Golf Package Sample,,,,7,5
 Sample Tour C,bus tour,90000000003,City Bus Tour Sample,3,2,1,1,2
-
+Sample Travel A,osaka package,90000000004,Osaka Family Package Sample,1001,1001,11,7,2
+Sample Golf B,hokkaido golf,90000000005,Hokkaido Golf Sample,20,15,10,8,6

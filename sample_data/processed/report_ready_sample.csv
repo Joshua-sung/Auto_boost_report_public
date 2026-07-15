@@ -1,4 +1,4 @@
-EDBoost_ID,Store,Keyword,MID,ProductName,Start_Rank,Best_Rank,Current_Rank,Top_1_Days,Top_5_Days,Top_10_Days,Status
-EDBoost_00001,Sample Travel A,tokyo tour,90000000001,Tokyo Private Tour Sample,12,3,3,0,3,4,Active
-EDBoost_00002,Sample Golf B,golf trip,90000000002,Japan Golf Package Sample,1001,5,5,0,1,3,Active
-
+EDBoost_ID,Client_ID,Store,Report_Group,Round_Override,Automation_Target,ProductName,Keyword,MID,2026-04-01,2026-04-02,2026-04-03,2026-04-04,2026-04-05,Start_Rank,Best_Rank,Current_Rank,Top_1_Days,Top_5_Days,Top_10_Days,Retention_Label,Retention_Summary,Status,Service_Start,Service_End
+EDBoost_00002,CLIENT_B,Sample Golf B,Golf,0,Y,Japan Golf Package Sample,golf trip,90000000002,1001,42,9,7,5,Out,5,5,0,1,3,10위권 유지 3일,10위권 유지 3일,Active,2026-04-01,2026-04-03
+EDBoost_00001,CLIENT_A,Sample Travel A,Core,4,Y,Tokyo Private Tour Sample,tokyo tour,90000000001,,12,5,4,3,12,3,3,0,3,3,5위권 유지 3일,5위권 유지 3일,Active,2026-04-02,2026-04-30
+EDBoost_00004,CLIENT_A,Sample Travel A,Expansion,2,Y,Osaka Family Package Sample,osaka package,90000000004,,,11,7,2,11,2,2,0,1,2,10위권 유지 2일,10위권 유지 2일,Active,2026-04-03,2026-05-31

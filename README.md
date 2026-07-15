@@ -1,59 +1,90 @@
 # Channeling Booster Report Automation
 
-네이버 쇼핑 순위 데이터를 기반으로 리포트용 데이터 정제, 업체별 HTML 리포트 생성, AI 인사이트 초안 작성까지 이어지는 업무 자동화 프로젝트의 공개용 포트폴리오 버전입니다.
+네이버 쇼핑 순위 데이터를 고객별 리포트로 전환하는 운영 업무를 자동화한 프로젝트의 **익명 공개 데모**입니다. 외부 원본 정제, 상품 식별자 연결, 리포트 대상 판정, 업체·상품군·회차별 HTML 생성, mock 인사이트 작성까지 로컬에서 실행할 수 있습니다.
 
-> 이 저장소는 공개 포트폴리오용으로 민감정보와 실제 고객 데이터를 제거한 버전입니다. 실제 운영 저장소의 API 키, 고객 연락처, 원본 리포트, 토큰 파일, 실명 데이터는 포함하지 않습니다.
+> 실제 고객명, 이메일, 상품 MID, API 키, OAuth 파일, 발송 로그는 포함하지 않습니다. Claude와 Gmail은 공개 데모에서 호출하지 않고 명시적인 mock 경계로 대체합니다.
 
-## 1. 문제 정의
+## Problem
 
-기존 업무는 외주업체에서 내려받은 원본 순위 엑셀을 사람이 직접 정리하고, 상품별 리포트 화면을 캡처한 뒤, PPT/PDF로 재구성하고, 업체별 인사이트 메일을 수동 작성하는 방식이었습니다.
+기존에는 외부 순위 엑셀을 사람이 직접 정리하고, 상품 화면을 캡처해 PPT/PDF로 재구성한 뒤, 업체별 인사이트와 이메일을 반복 작성했습니다. 격주 1회 약 12시간, 월 약 24시간이 필요했고 상품과 고객이 늘수록 누락·회차·첨부 오류도 함께 증가했습니다.
 
-운영 기준으로 격주 1회 약 1.5근무일, 월 약 3근무일이 반복 투입되었고, 스토어와 상품 수가 늘어날수록 파일명 오류, 첨부 누락, 회차 실수, 데이터 정합성 문제가 커지는 구조였습니다.
+## Outcome
 
-## 2. 핵심 아이디어
+| 항목 | 자동화 전 | 자동화 후 |
+| --- | ---: | ---: |
+| 회당 작업 시간 | 약 12시간 | 약 2시간 |
+| 월 작업 시간 | 약 24시간 | 약 4시간 |
+| 월 반복 업무 절감 | - | 약 20시간 |
+| 시간 절감률 | - | 약 83.3% |
 
-- 변동 가능한 네이버 `MID` 대신 내부 고유 식별자인 `EDBoost_ID`를 기준으로 상품을 추적합니다.
-- `Current_MID`와 `Past_MIDs`를 함께 관리하여 재등록 상품의 과거/현재 데이터를 연결합니다.
-- 같은 MID에 여러 키워드가 들어오면 마스터테이블의 메인 키워드를 기준으로 최종 리포트 데이터를 선택합니다.
-- 검수용 `processed` 파일에는 중복 키워드 행을 보존하고, 고객용 `report_ready` 파일에는 최종 기준 행만 남깁니다.
-- 반복 제작 업무를 GUI 버튼 흐름으로 묶어 비개발자도 사용할 수 있게 구성합니다.
-- AI는 분석 초안을 작성하고, 실제 발송은 Gmail 임시보관함에서 사람이 최종 검수 후 진행합니다.
+운영 환경에서는 AI 프롬프트 캐싱과 코드 기반 본문 조립을 적용해 현재 규모 기준 API 비용을 월 약 1달러 수준으로 관리했습니다.
 
-## 3. 자동화 흐름
+## Architecture
 
 ```mermaid
 flowchart LR
-    A["외주업체 원본 데이터"] --> B["Master / Client Contacts"]
-    B --> C["데이터 정제\nprocessed / report_ready"]
-    C --> D["HTML/PDF 리포트 생성"]
-    C --> E["AI 인사이트 생성"]
-    D --> F["Gmail Draft 생성"]
-    E --> F
-    F --> G["사람 최종 검수 후 발송"]
+    A["외부 원본 순위 데이터"] --> B["Master / Client Contacts"]
+    B --> C["검수용 processed"]
+    B --> D["고객용 report_ready"]
+    D --> E["Client_ID + 리포트 묶음 + 회차"]
+    E --> F["HTML/PDF 리포트"]
+    E --> G["AI 인사이트"]
+    F --> H["Gmail Draft"]
+    G --> H
+    H --> I["사람 최종 검수 후 발송"]
 ```
 
-## 4. 공개용 데모에 포함된 실제 코드
+공개 데모는 `A~G`의 핵심 판단 로직을 익명 데이터와 mock 인사이트로 재현합니다. 실제 PDF 브라우저 자동화, Google Sheet 동기화, Claude API, Gmail OAuth 코드는 보안상 공개 범위에서 제외했습니다.
 
-이 공개용 폴더에는 운영 전체 코드가 아니라, 민감정보 없이 실행 가능한 핵심 미니 파이프라인이 포함되어 있습니다.
+## Demo Output
 
-| 파일 | 역할 |
-| --- | --- |
-| `src/boost_public/pipeline.py` | 샘플 원본 CSV 정제, MID/EDBoost_ID 매칭, 메인 키워드 선택, 순위 요약, HTML/인사이트 생성 |
-| `src/boost_public/run_demo.py` | 익명 샘플 데이터로 전체 데모 파이프라인 실행 |
-| `sample_data/raw/vendor_rank_sample.csv` | 익명 외주업체 원본 형태 샘플 |
-| `sample_data/master/master_table_sample.csv` | 익명 마스터테이블 샘플 |
-| `sample_data/config/client_contacts_sample.csv` | 익명 고객 연락처/회차 관리 샘플 |
+아래 화면은 저장소의 익명 CSV 샘플을 로컬 파이프라인으로 처리해 생성한 HTML 리포트입니다.
 
-## 5. 로컬 실행
+![Anonymized report demo](docs/images/report-demo.png)
 
-Python 3.10 이상에서 별도 패키지 설치 없이 실행할 수 있습니다.
+## Implemented Rules
+
+- 변동 가능한 MID를 내부 고유 ID인 `EDBoost_ID`에 연결합니다.
+- `Current_MID`와 `Past_MIDs`를 함께 인덱싱하고, 구 MID·신 MID의 날짜별 최적 순위를 한 행으로 병합합니다.
+- 같은 MID에 여러 키워드가 있으면 마스터의 메인 키워드 행을 최종 데이터로 선택합니다.
+- 검수용 `processed`에는 중복 키워드 행을 보존하고 `report_ready`에는 기준 행만 남깁니다.
+- `Status=Active`이면서 `Automation_Target=Y`인 상품만 고객 리포트 대상으로 사용합니다.
+- Active 상태를 운영 기준으로 우선하며, 서비스 종료일이 지났더라도 Active면 데이터를 자르지 않습니다.
+- 서비스 시작일 전 날짜는 리포트 데이터에서 제외합니다.
+- `Client_ID + Report_Group + Round_Override`로 한 업체의 여러 상품군과 서로 다른 회차를 분리합니다.
+- 특정 `EDBoost_ID`만 선택해 리포트와 인사이트를 만들 수 있어 GUI 체크박스 동작을 CLI로 재현합니다.
+- 1위·5위권·10위권 유지 기준을 코드로 계산해 AI가 임의로 수치를 만들지 않도록 합니다.
+
+## Repository
+
+```text
+boost_auto_public/
+├─ src/boost_public/
+│  ├─ pipeline.py       # 정제, 대상 판정, 리포트 그룹화, HTML/mock 인사이트
+│  └─ run_demo.py       # 공개 데모 CLI
+├─ sample_data/
+│  ├─ raw/              # 익명 외부 원본
+│  ├─ master/           # 익명 상품 마스터
+│  ├─ config/           # 익명 고객·회차 정보
+│  └─ processed/        # 기대 report_ready 샘플
+├─ tests/
+│  └─ test_pipeline.py
+├─ docs/
+│  ├─ architecture.md
+│  └─ images/report-demo.png
+└─ SECURITY_CHECKLIST.md
+```
+
+## Run
+
+Python 3.10 이상에서 외부 패키지 없이 실행됩니다.
 
 ```powershell
-cd C:\Users\admin\Desktop\Works\boost_auto_public
+cd boost_auto_public
 python src\boost_public\run_demo.py
 ```
 
-실행 후 아래 파일이 생성됩니다.
+생성 결과:
 
 ```text
 sample_data/generated/
@@ -61,61 +92,40 @@ sample_data/generated/
 │  ├─ processed_demo.csv
 │  └─ report_ready_demo.csv
 ├─ reports/
-│  └─ *_report_demo.html
+│  ├─ Sample_Travel_A_Core_4차_report_demo.html
+│  ├─ Sample_Travel_A_Expansion_2차_report_demo.html
+│  └─ Sample_Golf_B_Golf_6차_report_demo.html
 └─ insights/
    └─ *_insight_demo.txt
 ```
 
-## 6. 주요 기능
+### Select Products
 
-- 외주업체 원본 데이터 정제
-- 같은 MID 중복 데이터 처리 및 메인 키워드 기준 선택
-- 재등록 상품의 구 MID/신 MID 데이터 연결
-- Active 상품만 리포트/인사이트 대상으로 필터링
-- 업체별 HTML 리포트 생성
-- 순위 요약 지표 계산
-- AI 호출 없이 공개용 mock 인사이트 생성
-- 민감정보 없는 샘플 데이터 기반 실행
+특정 상품만 생성하려면 옵션을 반복해서 전달합니다. 운영 GUI의 상품 체크박스와 같은 선택 경계입니다.
 
-## 7. 성과
-
-| 항목 | 자동화 전 | 자동화 후 |
-| --- | --- | --- |
-| 회당 작업 시간 | 약 12시간 | 약 2시간 |
-| 월 작업 시간 | 약 24시간 | 약 4시간 |
-| 월 반복 업무 절감 | - | 약 20시간 |
-| 시간 절감률 | - | 약 83.3% |
-
-API 비용은 실제 운영량에 따라 달라지지만, 현재 규모 기준 월 약 1달러 수준으로 운영 가능하도록 프롬프트 캐싱과 코드 기반 템플릿 조립을 적용했습니다.
-
-## 8. 공개용 저장소 구성
-
-```text
-boost_auto_public/
-├─ README.md
-├─ SECURITY_CHECKLIST.md
-├─ .gitignore
-├─ .env.example
-├─ requirements.txt
-├─ docs/
-│  └─ architecture.md
-├─ src/
-│  └─ boost_public/
-│     ├─ __init__.py
-│     ├─ pipeline.py
-│     └─ run_demo.py
-└─ sample_data/
-   ├─ README.md
-   ├─ raw/
-   │  └─ vendor_rank_sample.csv
-   ├─ master/
-   │  └─ master_table_sample.csv
-   ├─ config/
-   │  └─ client_contacts_sample.csv
-   ├─ processed/
-   │  └─ report_ready_sample.csv
-   ├─ insights/
-   │  └─ .gitkeep
-   └─ reports/
-      └─ .gitkeep
+```powershell
+python src\boost_public\run_demo.py `
+  --select-product EDBoost_00001 `
+  --select-product EDBoost_00004
 ```
+
+`processed`와 `report_ready`는 전체 검수용으로 생성되고, HTML과 mock 인사이트만 선택 상품으로 제한됩니다.
+
+## Test
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+테스트는 다음을 검증합니다.
+
+- 중복 MID·키워드의 검수 데이터 보존
+- 메인 키워드 선택 및 과거 MID 연결
+- Active/Inactive, 자동화 대상, 서비스 시작일 규칙
+- 업체별 리포트 묶음과 회차 예외
+- 선택 상품만 생성하는 실행 경계
+- 유지 일수 표현과 샘플 출력 회귀 검사
+
+## Security Boundary
+
+공개 저장소를 운영 환경에 직접 연결하지 않습니다. 외부 API와 Gmail을 사용하려면 별도 비공개 환경에서 `.env`, Google OAuth 파일, 실제 고객 설정을 구성해야 합니다. 공개 전 검사는 [SECURITY_CHECKLIST.md](SECURITY_CHECKLIST.md)를 따릅니다.

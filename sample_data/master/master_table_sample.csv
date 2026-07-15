@@ -1,5 +1,6 @@
-EDBoost_ID,Store,ProductName,Keyword,Current_MID,Past_MIDs,Status
-EDBoost_00001,Sample Travel A,Tokyo Private Tour Sample,tokyo tour,90000000001,,Active
-EDBoost_00002,Sample Golf B,Japan Golf Package Sample,golf trip,90000000002,89999999998;89999999999,Active
-EDBoost_00003,Sample Tour C,City Bus Tour Sample,bus tour,90000000003,,Inactive
-
+EDBoost_ID,Client_ID,Store,ProductName,Keyword,Current_MID,Past_MIDs,Status,Report_Group,Round_Override,Service_Start,Service_End,Automation_Target
+EDBoost_00001,CLIENT_A,Sample Travel A,Tokyo Private Tour Sample,tokyo tour,90000000001,,Active,Core,4,2026-04-02,2026-04-30,Y
+EDBoost_00002,CLIENT_B,Sample Golf B,Japan Golf Package Sample,golf trip,90000000002,89999999998;89999999999,Active,Golf,,2026-04-01,2026-04-03,Y
+EDBoost_00003,CLIENT_C,Sample Tour C,City Bus Tour Sample,bus tour,90000000003,,Inactive,Core,,2026-04-01,2026-04-30,Y
+EDBoost_00004,CLIENT_A,Sample Travel A,Osaka Family Package Sample,osaka package,90000000004,,Active,Expansion,2,2026-04-03,2026-05-31,Y
+EDBoost_00005,CLIENT_B,Sample Golf B,Hokkaido Golf Sample,hokkaido golf,90000000005,,Active,Golf,,2026-04-01,2026-05-31,N
