@@ -1,38 +1,43 @@
-# Architecture Draft
+# Architecture
 
-## 목적
+## Data Layers
 
-운영자가 외주업체 원본 데이터를 받은 뒤 GUI에서 버튼 순서대로 실행하면, 정제된 리포트 데이터, 업체별 PDF, AI 인사이트, Gmail Draft가 생성되도록 구성합니다.
-
-## 주요 모듈
-
-| 모듈 | 역할 |
+| 계층 | 역할 |
 | --- | --- |
-| `pipeline.py` | 원본 데이터 정제, MID/EDBoost_ID 매칭, `processed`와 `report_ready` 생성 |
-| `report_html_generator.py` | 업체별 HTML/PDF 리포트 생성 |
-| `phase4_insight_generator.py` | AI 인사이트 초안 생성 |
-| `phase5_email_drafter.py` | Gmail Draft 생성 |
-| `phase3_master_manager.py` | Google Sheet 기반 마스터/연락처 동기화 |
-| `boost_launcher.py` | Tkinter GUI 실행 진입점 |
+| Raw | 외부 순위 데이터. 동일 MID의 여러 키워드 행을 포함할 수 있습니다. |
+| Master | `EDBoost_ID`, 현재·과거 MID, 메인 키워드, 상태, 서비스 기간, 리포트 묶음을 관리합니다. |
+| Client Contacts | `Client_ID`, 메일 표기명, 사용 여부, 현재 회차를 관리합니다. |
+| Processed | 사람이 예외를 검수할 수 있도록 원본 행과 중복 키워드를 보존합니다. |
+| Report Ready | Active·자동화 대상 상품만 남기고 메인 키워드와 서비스 시작일 규칙을 적용합니다. |
+| Report Unit | `Client_ID + Report_Group + effective round` 단위의 최종 산출물입니다. |
 
-## 데이터 기준
+## Effective Round
 
-- `EDBoost_ID`: 내부 고유 상품 ID
-- `Current_MID`: 현재 네이버 상품 MID
-- `Past_MIDs`: 재등록 전 과거 MID 목록
-- `Status`: Active 상품만 리포트/인사이트 대상으로 사용
-- `Keyword`: 같은 MID에 여러 키워드가 있을 때 메인 키워드 선택 기준
+1. 상품에 `Round_Override`가 있으면 해당 값을 사용합니다.
+2. 없으면 고객의 `현재회차`에 1을 더합니다.
+3. 자동 증가를 사용하지 않는 고객은 현재 회차를 그대로 사용합니다.
 
-## 산출물
+이 구조는 같은 고객이 여러 상품군을 서로 다른 시점에 시작해도 각각 별도 리포트로 생성할 수 있게 합니다.
 
-- `processed`: 검수용 중간 파일. 같은 MID의 여러 키워드 행을 보존합니다.
-- `report_ready`: 리포트 생성용 최종 파일. 같은 상품 데이터는 메인 키워드 기준으로 정리합니다.
-- `reports`: 업체별 PDF 리포트
-- `insights`: AI 인사이트 txt
-- `Gmail Draft`: 최종 발송 전 사람이 검수하는 메일 초안
+## Eligibility
 
-## 안전 설계
+```text
+master matched
+AND Status == Active
+AND Automation_Target == Y
+AND enabled Client_ID exists
+```
 
-- Gmail은 자동 발송하지 않고 Draft까지만 생성합니다.
-- API 키와 OAuth 토큰은 `.env` 및 로컬 credential 파일로 분리합니다.
-- 고객/상품 데이터는 공개 저장소에 포함하지 않습니다.
+Active는 운영자의 명시적 의사를 나타내므로 서비스 종료일보다 우선합니다. 서비스 시작일은 리포트 기간 안에 있는 경우 시작 전 날짜만 비웁니다.
+
+## Public vs Private
+
+| 공개 데모 | 비공개 운영 환경 |
+| --- | --- |
+| CSV 샘플 정제 | Excel/Google Sheet 동기화 |
+| 익명 HTML 리포트 | Chrome 기반 PDF 일괄 저장 |
+| mock 인사이트 | Claude API + 프롬프트 캐시 |
+| 로컬 파일 출력 | Gmail OAuth Draft 생성 |
+| CLI 상품 선택 | Tkinter 체크박스 GUI |
+
+Gmail은 운영 환경에서도 자동 발송하지 않고 Draft까지만 생성하며, 최종 발송은 사람이 검수합니다.

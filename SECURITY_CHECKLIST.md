@@ -30,8 +30,10 @@
 - 실제 네이버 상품명
 - 실제 MID
 - 실제 EDBoost_ID 매핑
+- 실제 Client_ID 매핑
 - 실제 키워드
-- 매출, 판매량, 계약 회차 등 고객 식별 가능한 운영 정보
+- 실제 리포트 그룹, 회차 override, 계약 회차
+- 매출, 판매량 등 고객 식별 가능한 운영 정보
 - Google Sheet URL
 - GitHub Actions Secret 이름이 아닌 실제 값
 

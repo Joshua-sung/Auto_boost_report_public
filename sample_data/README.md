@@ -1,21 +1,18 @@
 # Sample Data
 
-이 폴더는 공개 저장소에서 데이터 구조를 설명하기 위한 익명 샘플입니다.
+모든 회사명, 이메일, 상품명, MID, 계약 회차는 공개 데모용 허구값입니다.
 
-실제 고객명, 실제 이메일, 실제 상품 MID, 실제 키워드, 실제 리포트 결과는 포함하지 않습니다.
+## Files
 
-## 폴더 구성
+- `raw/vendor_rank_sample.csv`: 중복 키워드, 과거 MID, 종료 상품을 포함한 익명 원본
+- `master/master_table_sample.csv`: `Client_ID`, 리포트 묶음, 회차 예외, 서비스 기간을 포함한 상품 기준표
+- `config/client_contacts_sample.csv`: 고객 사용 여부와 현재 회차를 포함한 연락처 구조
+- `processed/report_ready_sample.csv`: 최신 판정 규칙을 적용한 기대 결과
 
-- `raw/vendor_rank_sample.csv`: 외주업체 원본 다운로드 형태를 단순화한 예시
-- `master/master_table_sample.csv`: 상품 기준표 예시
-- `config/client_contacts_sample.csv`: 고객 연락처 및 회차 관리 예시
-- `processed/report_ready_sample.csv`: 리포트 생성 직전 데이터 예시
-- `reports/`: PDF/HTML 리포트가 생성되는 위치 예시
-- `insights/`: AI 인사이트 txt가 생성되는 위치 예시
+## Scenarios
 
-## 샘플 데이터 원칙
-
-- 모든 회사명은 `Sample Travel A`처럼 가명 처리합니다.
-- 모든 이메일은 `example.com` 도메인을 사용합니다.
-- 모든 MID는 허구 숫자입니다.
-- 모든 키워드는 일반 예시 키워드입니다.
+- `EDBoost_00001`: 같은 MID의 키워드 두 개 중 메인 키워드를 선택하고 서비스 시작 전 날짜를 비웁니다.
+- `EDBoost_00002`: 구 MID와 신 MID의 날짜별 순위를 하나의 연속 데이터로 병합합니다. Active이므로 종료일 이후 값도 유지합니다.
+- `EDBoost_00003`: Inactive 상품이라 최종 리포트에서 제외됩니다.
+- `EDBoost_00004`: 같은 고객의 별도 리포트 묶음과 회차 예외를 보여줍니다.
+- `EDBoost_00005`: `Automation_Target=N`이라 최종 리포트에서 제외됩니다.

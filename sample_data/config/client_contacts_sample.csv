@@ -1,5 +1,4 @@
-스토어명,메일표기명,받는사람,참조,사용여부,파일검색어,회차자동증가,비고
-Sample Travel A,Sample Travel A,contact-a@example.com,team@example.com,Y,Sample Travel A;Travel A,3,Anonymized sample
-Sample Golf B,Sample Golf B,contact-b@example.com,team@example.com,Y,Sample Golf B;Golf B,5,Anonymized sample
-Sample Tour C,Sample Tour C,contact-c@example.com,team@example.com,N,Sample Tour C,1,Inactive sample
-
+Client_ID,스토어명,메일표기명,받는사람,참조,사용여부,파일검색어,현재회차,회차자동증가,비고
+CLIENT_A,Sample Travel A,Sample Travel A,contact-a@example.com,team@example.com,Y,Sample Travel A;Travel A,3,Y,Anonymized sample
+CLIENT_B,Sample Golf B,Sample Golf B,contact-b@example.com,team@example.com,Y,Sample Golf B;Golf B,5,Y,Anonymized sample
+CLIENT_C,Sample Tour C,Sample Tour C,contact-c@example.com,team@example.com,N,Sample Tour C,1,Y,Inactive sample
